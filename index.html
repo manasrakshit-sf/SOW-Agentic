@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOW05611167 — Agentic Value Center (J&J) · Deconstructed</title>
+<style>
+  :root{
+    --sf-blue:#0176d3; --sf-navy:#032d60; --ink:#181818; --muted:#5c6670;
+    --line:#e2e6ea; --bg:#f4f6f8; --card:#ffffff;
+    --green:#0b7a4b; --green-bg:#e3f5ec;
+    --red:#b3261e;   --red-bg:#fdeceb;
+    --amber:#8a5a00; --amber-bg:#fff4dc;
+    --purple:#5a2ea6;--purple-bg:#efe9fb;
+    --gray:#4a5560;  --gray-bg:#eef1f4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.55;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+  header.hero{background:linear-gradient(135deg,#4b1fa6,var(--sf-blue));color:#fff;padding:38px 0 30px}
+  header.hero .wrap{padding-bottom:0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;opacity:.85}
+  h1{margin:6px 0 4px;font-size:30px;line-height:1.15}
+  .sub{font-size:16px;opacity:.92;margin:0}
+  .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+  .meta-grid .m{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 13px}
+  .meta-grid .m .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+  .meta-grid .m .v{font-size:16px;font-weight:700;margin-top:2px}
+
+  /* ---- Tabs ---- */
+  .tabbar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);
+          box-shadow:0 2px 6px rgba(0,0,0,.04)}
+  .tabbar-inner{max-width:1080px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto}
+  .tab-btn{appearance:none;border:none;background:none;cursor:pointer;font:inherit;
+           padding:15px 16px;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap;
+           border-bottom:3px solid transparent;transition:.15s}
+  .tab-btn:hover{color:var(--sf-navy);background:#f7fafd}
+  .tab-btn.active{color:var(--sf-blue);border-bottom-color:var(--sf-blue)}
+  .tab-btn .ico{margin-right:6px}
+
+  .panel{display:none;animation:fade .2s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-top:26px;
+          box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  h2 .badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px}
+  .lead{color:var(--muted);margin:6px 0 18px;font-size:14.5px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--sf-navy)}
+
+  .pill-green{background:var(--green-bg);color:var(--green)}
+  .pill-red{background:var(--red-bg);color:var(--red)}
+  .pill-blue{background:#e5f0fb;color:var(--sf-blue)}
+  .pill-purple{background:var(--purple-bg);color:var(--purple)}
+  .pill-amber{background:var(--amber-bg);color:var(--amber)}
+
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{padding:8px 0 8px 26px;border-bottom:1px solid var(--line);position:relative}
+  ul.clean li:last-child{border-bottom:none}
+  ul.clean li::before{position:absolute;left:2px;top:8px;font-weight:700}
+  ul.yes li::before{content:"✔";color:var(--green)}
+  ul.no li::before{content:"✕";color:var(--red)}
+  ul.dot li::before{content:"•";color:var(--sf-blue);font-size:18px;top:5px}
+  ul.cust li::before{content:"▶";color:var(--purple);font-size:11px;top:11px}
+  .note{font-size:13px;color:var(--muted)}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}.meta-grid{grid-template-columns:1fr 1fr}}
+
+  .callout{border-left:4px solid var(--sf-blue);background:#f2f8fe;border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0;font-size:14px}
+  .callout.warn{border-color:var(--amber);background:var(--amber-bg)}
+  .callout.deloitte{border-color:var(--purple);background:var(--purple-bg)}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--sf-navy);color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  tbody tr:hover{background:#fafcfe}
+
+  .fee-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .fee-total td{font-weight:700;background:#f2f8fe}
+
+  /* focus-area cards */
+  .fa-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  @media(max-width:760px){.fa-grid{grid-template-columns:1fr}}
+  .fa{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fbfcfd;position:relative}
+  .fa .n{position:absolute;top:-11px;left:16px;background:var(--sf-blue);color:#fff;font-size:12px;font-weight:700;
+         width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .fa h4{margin:6px 0 6px;font-size:15px;color:var(--sf-navy)}
+  .fa p{margin:0;font-size:13.5px;color:var(--muted)}
+
+  .tag{display:inline-block;background:var(--gray-bg);color:var(--gray);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+  .conf{background:var(--red-bg);color:var(--red);border:1px solid #f3c9c6;border-radius:8px;padding:8px 12px;font-size:12.5px;font-weight:600;margin-top:26px}
+  .status{display:inline-flex;align-items:center;gap:6px;background:var(--green-bg);color:var(--green);
+          border-radius:20px;padding:3px 12px;font-size:12px;font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Statement of Work · Deconstructed</div>
+    <h1>SOW05611167 — Agentic Value Center</h1>
+    <p class="sub">Salesforce Professional Services for Johnson &amp; Johnson · Capacity-based Agentforce / Data 360 AI enablement</p>
+    <div class="meta-grid">
+      <div class="m"><div class="k">Customer</div><div class="v">J&amp;J Services, Inc.</div></div>
+      <div class="m"><div class="k">Provider</div><div class="v">Salesforce (SFDC)</div></div>
+      <div class="m"><div class="k">Model</div><div class="v">~8 FTE Capacity</div></div>
+      <div class="m"><div class="k">Term</div><div class="v">12 months</div></div>
+      <div class="m"><div class="k">Increments</div><div class="v">4 × 3 months</div></div>
+      <div class="m"><div class="k">Total Fees</div><div class="v">$2.79M</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TAB BAR ============ -->
+<div class="tabbar">
+  <div class="tabbar-inner" role="tablist">
+    <button class="tab-btn active" data-tab="tldr"><span class="ico">🧭</span>TL;DR</button>
+    <button class="tab-btn" data-tab="focus"><span class="ico">🎯</span>Focus Areas (Scope)</button>
+    <button class="tab-btn" data-tab="assumptions"><span class="ico">📌</span>Assumptions</button>
+    <button class="tab-btn" data-tab="exclusions"><span class="ico">🚫</span>Exclusions</button>
+    <button class="tab-btn" data-tab="customer"><span class="ico">🟣</span>Customer Responsibility</button>
+    <button class="tab-btn" data-tab="commercial"><span class="ico">💰</span>Commercial &amp; Terms</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ TL;DR ============ -->
+  <div class="panel active" id="tldr">
+    <section>
+      <h2>🧭 The One-Paragraph Summary</h2>
+      <p class="lead">What this SOW actually buys.</p>
+      <p>This is a <strong>capacity-based ("Agentic Value Center") engagement</strong>, the companion to SOW05590461. Instead of a fixed
+      deliverable list, J&amp;J buys <strong>~8 full-time-equivalent (FTE) Salesforce experts</strong> working concurrently, delivered in
+      <strong>four 3-month "Program Increments"</strong> over a <strong>12-month term</strong>. Work is planned in short, iterative sprints and
+      <strong>re-prioritized at the start of each increment</strong> by mutual agreement. The focus is standing up
+      <strong>Agentforce agents and a Data 360 foundation</strong> — user research, use-case definition, data foundations, piloting, and
+      regional agent deployment. Like its sister SOW, the <strong>Professional Services provide no formal deliverables</strong> (deemed
+      accepted on delivery), and <strong>Customer owns all integrations, build, testing, deployment, change management, and governance.</strong></p>
+      <div class="callout deloitte">
+        <strong>How it differs from SOW05590461:</strong> That SOW is a large, structured <em>design-advisory</em> engagement (RACI-driven, 104 weeks, $9.7M).
+        This one is a flexible <em>capacity pool</em> (8 FTE, 12 months, $2.79M) pointed at AI/agent pilots. The two must be
+        <strong>signed and executed together</strong>.
+      </div>
+      <div class="callout warn">
+        <strong>Capacity, not output:</strong> The 8-FTE figure is for pricing transparency only — it is <strong>not a commitment</strong> to
+        specific personnel, resources, or output. SFDC selects/assigns staff at its sole discretion, and <strong>unused capacity in a
+        Program Increment cannot roll over.</strong>
+      </div>
+      <p style="margin-top:16px"><span class="status">✔ Signed &amp; completed 29 May 2026</span> &nbsp;<span class="note">James Swanson (CIO, J&amp;J) &amp; Santiago Parra (SFDC Order Mgmt)</span></p>
+    </section>
+    <div class="conf">🔒 SFDC Proprietary &amp; Confidential — do not distribute outside authorized parties.</div>
+  </div>
+
+  <!-- ============ FOCUS AREAS ============ -->
+  <div class="panel" id="focus">
+    <section>
+      <h2>🎯 Focus Areas <span class="badge pill-green">Program Increment Scope</span></h2>
+      <p class="lead">Capacity “may be used for” these focus areas — specific activities are agreed in writing at the start of each Program Increment and can shift by mutual agreement. This is a menu, not a fixed backlog.</p>
+      <div class="fa-grid">
+        <div class="fa"><div class="n">1</div>
+          <h4>User Research &amp; Design</h4>
+          <p>Lead user interviews and workshops to synthesize human-centered insights and define the aspirational AI-powered user experience.</p>
+        </div>
+        <div class="fa"><div class="n">2</div>
+          <h4>Use Case Definition</h4>
+          <p>Facilitate requirements discovery, prioritize high-value opportunities, and maintain a refined backlog of AI use cases.</p>
+        </div>
+        <div class="fa"><div class="n">3</div>
+          <h4>Data Foundations</h4>
+          <p>Identify &amp; map data sources, define data quality standards, and configure the core <strong>Data 360</strong> instance and harmonization rules required to power the AI pilots.</p>
+        </div>
+        <div class="fa"><div class="n">4</div>
+          <h4>Execute (Pilot)</h4>
+          <p>Pilot design, build, testing &amp; hypercare: prototyping, configuring <strong>agent topics and actions</strong>, and conducting validation/testing across iterative sprints.</p>
+        </div>
+        <div class="fa"><div class="n">5</div>
+          <h4>Agent Deployment</h4>
+          <p>Guide the regional deployment strategy, produce documentation, and support the alignment of agents by <strong>Common Core, Region and/or Country</strong>.</p>
+        </div>
+        <div class="fa"><div class="n">6</div>
+          <h4>Operating Model &amp; Governance</h4>
+          <p>Define the agile processes for identifying and building future agents.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Delivery approach:</strong> Adaptive, capacity-based, iterative sprints. Priorities adjust between increments as business
+        needs emerge. SFDC allocates a flexible mix of strategic and technical skills; composition may vary over time.
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ ASSUMPTIONS ============ -->
+  <div class="panel" id="assumptions">
+    <section>
+      <h2>📌 Assumptions <span class="badge pill-amber">Basis for the services</span></h2>
+      <p class="lead">SFDC’s provision of the Professional Services is based on these assumptions.</p>
+      <ul class="clean dot">
+        <li><strong>AI outputs may be unpredictable</strong> (generative AI / Agentforce). Customer must review &amp; test outputs before relying on them, and regularly after deploying agents to non-test environments. Customer is responsible for its use of AI outputs and for compliance with applicable laws.</li>
+        <li>Customer IT team will be available to answer <strong>integration &amp; data-exchange</strong> questions within a mutually agreed timeframe.</li>
+        <li><strong>The Customer is responsible for all integrations.</strong></li>
+        <li>Professional Services are for <strong>General Availability</strong> Salesforce products only.</li>
+        <li>Customer is responsible for <strong>executing agent deployment in the regions</strong>, with oversight from SFDC.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ============ EXCLUSIONS ============ -->
+  <div class="panel" id="exclusions">
+    <section>
+      <h2>🚫 Exclusions <span class="badge pill-red">Out of scope</span></h2>
+      <p class="lead">Explicitly excluded from this SOW.</p>
+      <ul class="clean no">
+        <li><strong>Change Management</strong>, including human-centered change.</li>
+        <li><strong>Data classification and residency strategy</strong> — the responsibility of Customer.</li>
+      </ul>
+      <div class="callout warn">
+        <strong>Note:</strong> This SOW’s explicit exclusion list is short, but the “no deliverables,” “all integrations are Customer’s,”
+        and “Customer owns build/test/deploy” language elsewhere effectively pushes execution work outside SFDC’s scope as well.
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ CUSTOMER RESPONSIBILITY ============ -->
+  <div class="panel" id="customer">
+    <section>
+      <h2>🟣 Customer Responsibility <span class="badge pill-purple">J&amp;J owns</span></h2>
+      <p class="lead">What Johnson &amp; Johnson is responsible for under this SOW.</p>
+      <div class="cols">
+        <ul class="clean cust">
+          <li>Provide <strong>security &amp; compliance standards</strong>.</li>
+          <li>Responsible for <strong>process transformation, documentation, build, test, deployments &amp; requirements</strong>.</li>
+          <li>Provide <strong>timely access to Salesforce environments</strong>; allow SFDC to use Salesforce emails for login.</li>
+          <li>Recognize that some business processes/requirements may change to fit configuration-based solutions.</li>
+          <li>Align business processes to Salesforce <strong>OOTB capabilities</strong> wherever reasonable.</li>
+          <li><strong>Establish a governance structure</strong>.</li>
+        </ul>
+        <ul class="clean cust">
+          <li>Play an <strong>active, engaged leadership role</strong> in program governance.</li>
+          <li>Use a <strong>change-control process</strong> to manage scope, timeline, budget &amp; program success.</li>
+          <li>Ensure active participation from <strong>Business SMEs</strong>.</li>
+          <li>Provide a <strong>Project Manager</strong> as the primary interface for coordinating program activities.</li>
+          <li>Align <strong>internal business &amp; engineering teams</strong> where dependencies exist and confirm work prioritization.</li>
+          <li>(Per Assumptions) Own <strong>all integrations</strong> and <strong>regional agent deployment execution</strong>.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ COMMERCIAL ============ -->
+  <div class="panel" id="commercial">
+    <section>
+      <h2>💰 Commercial &amp; Terms</h2>
+      <div class="cols">
+        <div>
+          <h3>Fee Schedule (fixed fee per increment)</h3>
+          <table class="fee-table">
+            <thead><tr><th>Program Increment</th><th>Billing</th><th>Fee</th></tr></thead>
+            <tbody>
+              <tr><td>PI 1 · 3 months</td><td>Month 3</td><td>$697,500.00</td></tr>
+              <tr><td>PI 2 · 3 months</td><td>Month 6</td><td>$697,500.00</td></tr>
+              <tr><td>PI 3 · 3 months</td><td>Month 9</td><td>$697,500.00</td></tr>
+              <tr><td>PI 4 · 3 months</td><td>Month 12</td><td>$697,500.00</td></tr>
+              <tr class="fee-total"><td colspan="2">Total Professional Services Fees</td><td>$2,790,000.00</td></tr>
+            </tbody>
+          </table>
+          <p class="note" style="margin-top:8px">Invoiced in <strong>equal monthly installments</strong> across the term (the table shows the quarterly fee-recognition points). T&amp;E and taxes billed separately, monthly.</p>
+        </div>
+        <div>
+          <h3>Key Terms</h3>
+          <ul class="clean dot">
+            <li><strong>Term:</strong> 12 months; starts ~2–4 weeks after execution (Project Start Date).</li>
+            <li><strong>Capacity:</strong> ~8 concurrent FTEs — pricing estimate only, not an output/personnel commitment.</li>
+            <li><strong>No roll-over:</strong> Each increment’s capacity must be used within that increment.</li>
+            <li><strong>Sign-by:</strong> 5/31/2026 — must be co-executed with SOW05590461.</li>
+            <li><strong>Master Agreement:</strong> PSA dated April 28, 2016.</li>
+            <li><strong>No deliverables:</strong> Services deemed accepted upon delivery.</li>
+            <li><strong>Subcontractors:</strong> Pre-authorized (per Agreement §13.7) — no separate consent needed.</li>
+            <li><strong>Termination:</strong> Not terminable for convenience — for cause only.</li>
+            <li><strong>Change control:</strong> Change Order may be needed for schedule/complexity/new PM changes.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout deloitte" style="margin-top:18px">
+        <strong>Execution status:</strong> Signed via DocuSign/Adobe Acrobat Sign on <strong>29 May 2026</strong> — James Swanson (CIO, Johnson &amp; Johnson) for Customer; Santiago Parra (Manager, Order Management) for Salesforce. Agreement completed.
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Generated from SOW05611167 “Agentic Value Center” (3 pages + audit report) · For internal review only · Not a substitute for the executed contract.
+  </footer>
+
+</div>
+
+<script>
+  const btns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  btns.forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.tab;
+    btns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === id));
+    window.scrollTo({top: 0, behavior: 'instant'});
+  }));
+</script>
+</body>
+</html>
